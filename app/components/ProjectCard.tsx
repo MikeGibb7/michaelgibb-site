@@ -1,15 +1,16 @@
 'use client';
 
 import Slideshow from './Slideshow';
-import { ExternalLink, FolderGit2, Sparkles } from 'lucide-react';
+import { ExternalLink, FolderGit2, Sparkles, Lock } from 'lucide-react';
 import GithubIcon from './icons/GithubIcon';
 
 export type ProjectItem = {
   title: string;
   category: 'FinTech & Quant' | 'Web & Mobile' | 'Systems & Games';
   description: string;
-  url: string;
+  url?: string;
   githubUrl?: string;
+  statusLabel?: string;
   imageUrl?: string;
   imageUrls?: string[];
   tags: string[];
@@ -17,7 +18,7 @@ export type ProjectItem = {
 };
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
-  const isGithub = project.url.includes('github.com') || Boolean(project.githubUrl);
+  const isGithub = Boolean(project.url?.includes('github.com')) || Boolean(project.githubUrl);
   const primaryUrl = project.url;
 
   return (
@@ -88,20 +89,27 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
           ))}
         </div>
 
-        {/* Link Button */}
+        {/* Link Button or Internal Badge */}
         <div className="flex items-center space-x-3">
-          <a
-            href={primaryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50 transition-all duration-200 group/btn"
-          >
-            {isGithub ? <GithubIcon className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
-            <span>{isGithub ? 'View Source on GitHub' : 'View Live Demo'}</span>
-            <span className="inline-block transition-transform duration-200 group-hover/btn:translate-x-0.5">
-              →
+          {primaryUrl ? (
+            <a
+              href={primaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50 transition-all duration-200 group/btn"
+            >
+              {isGithub ? <GithubIcon className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
+              <span>{isGithub ? 'View Source on GitHub' : 'View Live Demo'}</span>
+              <span className="inline-block transition-transform duration-200 group-hover/btn:translate-x-0.5">
+                →
+              </span>
+            </a>
+          ) : (
+            <span className="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-lg bg-slate-800/70 text-slate-300 border border-white/10">
+              <Lock className="w-3.5 h-3.5 text-cyan-400" />
+              <span>{project.statusLabel ?? 'Private / Internal System'}</span>
             </span>
-          </a>
+          )}
         </div>
       </div>
     </div>

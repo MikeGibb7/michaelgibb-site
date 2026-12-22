@@ -162,6 +162,16 @@ const experiences: ExperienceItem[] = [
 
 const projectsData: ProjectItem[] = [
   {
+    title: 'AI Assisted Investment Intelligence Platform',
+    category: 'FinTech & Quant',
+    description:
+      'Directed an automated pipeline aggregating financial metrics and SEC filings to streamline research for 25 holdings. Provided technical oversight and code reviews for the AI news interpretation engine and scheduled email report distribution system.',
+    statusLabel: 'Internal JSOSIF Platform',
+    imageUrl: '/images/investment-intelligence.png',
+    tags: ['AI / LLMs', 'SEC Filings', 'Data Pipelines', 'Automated Reports', '25 Holdings'],
+    featured: true,
+  },
+  {
     title: 'Efficient Frontier Tool',
     category: 'FinTech & Quant',
     description:
