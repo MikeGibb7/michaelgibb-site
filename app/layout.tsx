@@ -20,7 +20,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Michael Gibb | Software Engineer & Quant Developer",
   description:
-    "Portfolio of Michael Gibb — Software Engineer Intern at Rocket Mortgage, Computer Science student at University of Windsor. Specializing in high-performance backends, .NET/C#, AWS, Python, FinTech, and Quantitative Systems.",
+    "Portfolio of Michael Gibb — Computer Science graduate from the University of Windsor, previously Software Engineer Intern at Rocket Mortgage, Software Developer Intern at Jamieson Wellness, and Lead Developer at JSOSIF. Specializing in high-performance backends, .NET/C#, AWS, Python, FinTech, and Quantitative Systems.",
   keywords: [
     "Michael Gibb",
     "Software Engineer",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Michael Gibb | Software Engineer & Quant Developer",
     description:
-      "Software Engineer Intern at Rocket Mortgage • C#, .NET, AWS, Python, FinTech & Quantitative Trading Systems.",
+      "CS Graduate @ UWindsor • Prev. Software Engineer Intern @ Rocket Mortgage, Software Developer Intern @ Jamieson Wellness, Lead Developer @ JSOSIF.",
     type: "website",
     locale: "en_US",
   },

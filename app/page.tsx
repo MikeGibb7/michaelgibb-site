@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Navbar from './components/Navbar';
 import ProjectCard, { ProjectItem } from './components/ProjectCard';
 import GithubIcon from './components/icons/GithubIcon';
@@ -27,6 +27,7 @@ import {
   Award,
   BookOpen,
   Heart,
+  Database,
 } from 'lucide-react';
 
 type ExperienceItem = {
@@ -36,7 +37,7 @@ type ExperienceItem = {
   period: string;
   isLatest?: boolean;
   url?: string;
-  bullets: string[];
+  bullets: ReactNode[];
   skills: string[];
 };
 
@@ -48,15 +49,30 @@ const experiences: ExperienceItem[] = [
     period: 'May 2026 – Aug 2026',
     isLatest: true,
     bullets: [
-      'Refactored C# backends and .NET infrastructure to add logging, improving tracking in AWS DynamoDB.',
-      'Built responsive frontend UI features to meet user specs, maintaining high code quality via SonarQube.',
-      'Developed a custom local MCP server to query multi-table data, accelerating debugging under Git workflows.',
-      'Diagnosed and resolved critical runtime and cloud configuration bottlenecks across AWS and C# services.',
+      <>
+        Refactored C#/.NET backend processing{' '}
+        <strong className="text-white font-semibold">1M+ daily log events</strong>, improving observability within AWS DynamoDB.
+      </>,
+      <>
+        Built a responsive log-analysis Angular UI for{' '}
+        <strong className="text-white font-semibold">50+ daily users</strong>, maintaining{' '}
+        <strong className="text-white font-semibold">90%+ test coverage via SonarQube</strong>.
+      </>,
+      <>
+        Engineered custom local MCP server automating multi-table queries, filtering{' '}
+        <strong className="text-white font-semibold">100M+</strong> logs and accelerating debugging.
+      </>,
+      <>
+        Resolved a critical AWS SQS queue capacity bottleneck, preventing the daily failure of{' '}
+        <strong className="text-white font-semibold">1K+ production logs</strong>.
+      </>,
     ],
     skills: [
       'C#',
       '.NET',
+      'Angular',
       'AWS DynamoDB',
+      'AWS SQS',
       'AWS Cloud',
       'SonarQube',
       'MCP Server',
@@ -69,10 +85,21 @@ const experiences: ExperienceItem[] = [
     location: 'Toronto, ON',
     period: 'May 2024 – May 2025',
     bullets: [
-      'Collaborated with developers to design, test, and deploy a new company wide ERP data system.',
-      'Built custom ABAP programs and SAP database tables to track data, improving compliance and label accuracy.',
-      'Developed APIs and complex SQL queries to automate data transfers and ETL pipelines, eliminating 1000+ manual work hours and improving data accuracy.',
-      'Created a React + AWS-hosted LIMS application to streamline product and material testing.',
+      <>
+        Migrated <strong className="text-white font-semibold">10M+ data points</strong> to centralize legacy architecture, designing and deploying company-wide ERP system.
+      </>,
+      <>
+        Engineered custom SAP database tables and interactive ABAP programs to track{' '}
+        <strong className="text-white font-semibold">1K+ products</strong>, enforcing strict compliance and label accuracy specifications.
+      </>,
+      <>
+        Developed APIs and complex SQL queries to automate data transfers and ETL pipelines, eliminating{' '}
+        <strong className="text-white font-semibold">1K+ manual work hours</strong> and improving data accuracy.
+      </>,
+      <>
+        Designed a React and AWS material testing application to optimize QA workflows, supporting{' '}
+        <strong className="text-white font-semibold">2K+ daily usages</strong>.
+      </>,
     ],
     skills: [
       'SAP',
@@ -90,11 +117,16 @@ const experiences: ExperienceItem[] = [
     role: 'Lead Software Developer',
     company: 'John Simpson Odette Student Investment Fund (JSOSIF)',
     location: 'Windsor, ON',
-    period: 'Jan 2023 – Present',
+    period: 'Jan 2023 – Dec 2026',
     url: 'https://www.jsosif.com/',
     bullets: [
-      'Developed and maintained portfolio management tools with secure Python/React implementations, ensuring integrity of investment data for managing fund of $250K+ in capital.',
-      'Led a team of 5 developers to design and deliver software that enhanced portfolio analysis and data retrieval.',
+      <>
+        Architected secure Python/React portfolio management tools, ensuring data integrity for a{' '}
+        <strong className="text-white font-semibold">$280K+ fund</strong>.
+      </>,
+      <>
+        Directed a team of <strong className="text-white font-semibold">5 developers</strong> to design and deploy custom analytics dashboards, streamlining data retrieval and quantitative portfolio analysis.
+      </>,
     ],
     skills: [
       'Python',
@@ -102,7 +134,7 @@ const experiences: ExperienceItem[] = [
       'Technical Leadership',
       'Portfolio Management',
       'Data Integrity',
-      '$250K+ Fund',
+      '$280K+ Fund',
     ],
   },
   {
@@ -111,9 +143,12 @@ const experiences: ExperienceItem[] = [
     location: 'Windsor, ON',
     period: 'Jan 2024 – Apr 2024',
     bullets: [
-      'Led weekly tutorials and labs, fostering student engagement and improving student understanding of principles.',
-      'Graded assignments and exams, providing constructive feedback to aid student learning.',
-      'Held office hours to offer one-on-one support, assisting 50+ students with programming challenges.',
+      <>
+        Facilitated weekly technical labs for{' '}
+        <strong className="text-white font-semibold">50+ students</strong>, breaking down software principles to improve comprehension.
+      </>,
+      'Conducted code reviews for 100+ assignment submissions, providing actionable feedback on algorithms.',
+      'Mentored 50+ students during office hours through advanced debugging workflows and programming challenges.',
     ],
     skills: [
       'Algorithms',
@@ -199,9 +234,10 @@ const projectsData: ProjectItem[] = [
 ];
 
 const technicalSkills = {
-  languages: ['C#', 'Python', 'SQL', 'Java', 'C', 'TypeScript', 'ABAP', 'Kotlin', 'R'],
-  frameworks: ['.NET', 'React', 'Angular', 'Next.js', 'Tailwind CSS'],
-  tools: ['AWS', 'Terraform', 'Kubernetes', 'Git', 'Docker', 'Linux', 'Windows', 'SAP', 'Informatica', 'SonarQube', 'MCP Servers'],
+  languages: ['C#', 'Python', 'SQL', 'Java', 'TypeScript', 'JavaScript', 'ABAP'],
+  frameworks: ['.NET', 'React', 'Angular'],
+  databases: ['PostgreSQL', 'MySQL', 'AWS DynamoDB (NoSQL)'],
+  tools: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'Git', 'Linux', 'SAP', 'Informatica'],
 };
 
 const notableCourses = [
@@ -280,13 +316,30 @@ export default function HomePage() {
         {/* ================================= HERO SECTION ================================= */}
         <section id="about" className="pt-6 pb-20 sm:pt-12 sm:pb-28">
           <div className="flex flex-col items-center text-center space-y-6 max-w-4xl mx-auto">
-            {/* Live Status Pill */}
-            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full glass-pill border border-cyan-500/30 bg-cyan-950/20 text-cyan-300 text-xs sm:text-sm font-medium shadow-lg shadow-cyan-500/10">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
-              </span>
-              <span>Software Engineer Intern @ Rocket Mortgage • CS Co-op @ UWindsor</span>
+            {/* Live Status & Experience Pills */}
+            <div className="flex flex-col items-center gap-2.5">
+              <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full glass-pill border border-cyan-500/30 bg-cyan-950/20 text-cyan-300 text-xs sm:text-sm font-medium shadow-lg shadow-cyan-500/10">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
+                </span>
+                <span>CS Graduate @ UWindsor</span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-pill border border-cyan-500/20 bg-slate-900/60 text-xs font-medium text-slate-200">
+                  <span className="text-cyan-400/80">Prev.</span>
+                  <span>Software Engineer Intern @ Rocket Mortgage</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-pill border border-cyan-500/20 bg-slate-900/60 text-xs font-medium text-slate-200">
+                  <span className="text-cyan-400/80">Prev.</span>
+                  <span>Software Developer Intern @ Jamieson Wellness</span>
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-pill border border-cyan-500/20 bg-slate-900/60 text-xs font-medium text-slate-200">
+                  <span className="text-cyan-400/80">Prev.</span>
+                  <span>Lead Developer @ JSOSIF</span>
+                </span>
+              </div>
             </div>
 
             {/* Headline */}
@@ -298,7 +351,7 @@ export default function HomePage() {
 
             {/* Subtitle Bio */}
             <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed font-normal">
-              I&apos;m <strong className="text-white font-semibold">Michael Gibb</strong>, an Honours Computer Science Co-op student at the University of Windsor (Minors in Mathematics & Economics, <strong className="text-cyan-300">4.0 GPA / 91.3% Dean&apos;s Honour Roll</strong>). Specializing in C#/.NET backends, AWS cloud systems, SAP data automation, and quantitative software.
+              I&apos;m <strong className="text-white font-semibold">Michael Gibb</strong>, an Honours Computer Science Co-op graduate from the University of Windsor (Minors in Mathematics & Economics, <strong className="text-cyan-300">4.0 GPA / 91.3% Dean&apos;s Honour Roll</strong>). Specializing in C#/.NET backends, AWS cloud systems, SAP data automation, and quantitative software.
             </p>
 
             {/* Quick Contact & Social Chips */}
@@ -395,7 +448,7 @@ export default function HomePage() {
               </div>
               <div className="p-4 rounded-xl glass-card text-center">
                 <div className="text-2xl sm:text-3xl font-extrabold text-white text-amber-400">
-                  $250K+
+                  $280K+
                 </div>
                 <div className="text-xs text-slate-400 mt-1 font-medium">
                   Fund Software @ JSOSIF
@@ -674,7 +727,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {/* Languages */}
             <div className="glass-card rounded-2xl p-6 hover:border-cyan-500/40 transition-all duration-300">
               <h3 className="text-base font-bold text-white mb-4 pb-2 border-b border-white/10 flex items-center space-x-2">
@@ -704,6 +757,24 @@ export default function HomePage() {
                   <span
                     key={skill}
                     className="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800/80 text-blue-300 border border-slate-700/60 hover:border-blue-500/50 transition-colors"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Databases */}
+            <div className="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-300">
+              <h3 className="text-base font-bold text-white mb-4 pb-2 border-b border-white/10 flex items-center space-x-2">
+                <Database className="w-4 h-4 text-emerald-400" />
+                <span>Databases</span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {technicalSkills.databases.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800/80 text-emerald-300 border border-slate-700/60 hover:border-emerald-500/50 transition-colors"
                   >
                     {skill}
                   </span>
